@@ -26,6 +26,7 @@ internal class DeviceInternal : IDevice
     public string Id { get; set; } = Guid.NewGuid().ToString();
     public string UniquePath { get; } = string.Empty;
     public bool IsLocal { get; set; } = true;
+    public bool DoNotReplicate => true;
     public string OwnerId { get; set; } = string.Empty;
     public object SyncRoot { get; } = new object();
     public IEventManager? EventManager { get; set; }
