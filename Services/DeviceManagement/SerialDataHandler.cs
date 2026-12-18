@@ -120,11 +120,14 @@ public class SerialDataHandler : IDeviceDataHandler
                 // For character devices (e.g. /dev/cu.usbmodem*), FileStream's async ReadAsync path can
                 // throw ArgumentOutOfRangeException on some runtimes/OS combinations. We therefore use
                 // a synchronous read loop on a background task for robustness.
+                // bufferSize: 1 so a TTY/USB-CDC read returns as soon as a byte is ready.
+                // The default 4096-byte FileStream buffer can block forever on /dev/ttyACM*.
                 _fileStream = new FileStream(
                     DevicePath,
                     FileMode.Open,
                     FileAccess.ReadWrite,
-                    FileShare.ReadWrite);
+                    FileShare.ReadWrite,
+                    bufferSize: 1);
                 _isOpen = true;
                 
                 // Start background read task
